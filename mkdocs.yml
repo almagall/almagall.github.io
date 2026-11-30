@@ -6,6 +6,7 @@ nav:
   - Home: index.md
   - Case Studies:
     - portfolio/index.md
+    - portfolio/projects/sales-pipeline-forecast.md
     - portfolio/projects/cash-flow-job-profitability.md
   - Writing:
     - blog/index.md

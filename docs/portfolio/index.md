@@ -10,6 +10,16 @@ hide:
 
 <div class="grid cards" markdown>
 
+-   **[Sales pipeline and forecast](projects/sales-pipeline-forecast.md)**
+
+    ---
+
+    Sales, forecasting. Weekly CRM data, a machine learning win model that monitors and retrains itself, and a five-page Power BI report showing where the quarter will land and which deals need attention.
+
+    [![Forecast page of the Halden sales report](../assets/case-studies/halden/forecast.webp){ .preview }](projects/sales-pipeline-forecast.md)
+
+    [Read the case study](projects/sales-pipeline-forecast.md){ .md-button }
+
 -   **[Cash flow and job profitability](projects/cash-flow-job-profitability.md)**
 
     ---
