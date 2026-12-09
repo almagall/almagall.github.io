@@ -8,8 +8,6 @@ nav:
     - portfolio/index.md
     - portfolio/projects/sales-pipeline-forecast.md
     - portfolio/projects/cash-flow-job-profitability.md
-  - Writing:
-    - blog/index.md
   - Book a call: https://cal.com/alfonso-magallon/intro-call
 
 theme:
@@ -68,10 +66,6 @@ plugins:
       enabled: !ENV [SOCIAL_CARDS, true]
       cards_layout_options:
         background_color: "#060913"
-  - blog:
-      blog_dir: blog
-      authors_file: "{blog}/.authors.yml"
-      categories: true
 
 markdown_extensions:
   - attr_list

@@ -85,7 +85,7 @@ body::before {
 }
 .md-tabs__item:last-child .md-tabs__link:hover { background: var(--btn-hover); color: #fff; }
 
-/* Typeset pages (projects, case study, blog) */
+/* Typeset pages (projects, case studies) */
 .md-typeset h1, .md-typeset h2, .md-typeset h3 { font-family: var(--display); letter-spacing: -.03em; font-weight: 700; color: var(--tx); }
 .md-typeset h1 { font-size: 2.3rem; line-height: 1.1; }
 .md-typeset .md-button { border-radius: 999px; }

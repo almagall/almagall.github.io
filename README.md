@@ -11,31 +11,9 @@ Every push to `main` builds the site and publishes it through GitHub Actions (`.
 | Homepage text and layout | `overrides/home.html` |
 | Case studies page | `docs/portfolio/index.md` |
 | A case study | `docs/portfolio/projects/*.md` |
-| Blog posts | `docs/blog/posts/*.md` |
 | Colors, fonts, spacing | `docs/stylesheets/extra.css` |
 | Menu, links, settings | `mkdocs.yml` |
 | Headshot | `docs/assets/alfonso-headshot.jpg` |
-
-## Add a blog post
-Create `docs/blog/posts/my-post.md`:
-
-    ---
-    date: 2026-11-01
-    authors:
-      - alfonso
-    categories:
-      - Power BI
-    ---
-
-    # Post title
-
-    Opening paragraph shown on the blog list.
-
-    <!-- more -->
-
-    The rest of the post.
-
-Delete `docs/blog/posts/sample-post.md` once you have a real post.
 
 ## Add a case study
 Copy `docs/portfolio/projects/schedule-forecasting-model.md`, edit it, then add it to the `nav:` list in `mkdocs.yml` and a card for it in `docs/portfolio/index.md`.
