@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+{#- Case study layout. The copy lives at the top of each file in docs/portfolio/projects/. -#}
+{% set c = page.meta %}
+{% macro shot(img, alt, eager=False) %}<img class="shot grow" src="{{ img | url }}" alt="{{ alt }}" width="2400" height="1348"{% if not eager %} loading="lazy"{% endif %}>{% endmacro %}
+{% block content %}
+<section class="wrap page-top case-top">
+  <a class="back" href="{{ 'work/' | url }}">All work</a>
+  <h1 class="h1 enter">{{ c.headline }}</h1>
+  <p class="lead enter enter-2">{{ c.lead }}</p>
+</section>
+<section class="edge">
+  <div class="panel panel-blue hero-shot">{{ shot(c.hero.image, c.hero.alt, True) }}</div>
+  <p class="wrap note">{{ c.hero.caption }}</p>
+</section>
+<section class="wrap facts">
+  <dl class="cols cols-4">{% for f in c.facts %}<div class="ruled"><dt>{{ f.label }}</dt><dd>{{ f.text }}</dd></div>{% endfor %}</dl>
+  <p class="disclosure">{{ c.disclosure }}</p>
+</section>
+<section class="case-section"><div class="wrap split split-wide">
+  <div class="stack-20"><h2 class="h2 rise">{{ c.challenge.title }}</h2><p class="muted text-19">{{ c.challenge.text }}</p></div>
+  <ul class="problems">{% for p in c.challenge.points %}<li class="rise">{{ p }}</li>{% endfor %}</ul>
+</div></section>
+<section class="case-section"><div class="wrap stack-40">
+  <h2 class="h2 rise">How it was built.</h2>
+  <ol class="flow rise">{% for step in c.pipeline %}<li>{{ step }}</li>{% endfor %}</ol>
+  <div class="cols cols-4">{% for s in c.approach %}<div class="stack-8 rise" style="--i: {{ loop.index0 }}">{{ ui.item(s.title, s.text) }}</div>{% endfor %}</div>
+</div></section>
+<section class="case-section"><div class="wrap findings">
+  <h2 class="h2 rise">What the report showed.</h2>
+  {% for f in c.findings %}<article>
+    <div class="split rise"><h3 class="h3">{{ f.title }}</h3><p class="muted">{{ f.text }}</p></div>
+    {% if f.image %}{{ shot(f.image, f.alt) }}{% endif %}
+  </article>
+  {% endfor %}
+</div></section>
+<section class="case-section"><div class="wrap stack-40">
+  <h2 class="h2 rise">Before and after.</h2>
+  <div class="rise"><table>
+    <thead><tr><td></td><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+    <tbody>{% for r in c.before_after %}<tr><th scope="row">{{ r.area }}</th><td class="muted" data-label="Before">{{ r.before }}</td><td data-label="After">{{ r.after }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</div></section>
+<section class="case-section case-end"><div class="wrap cols cols-3">
+  <div class="stack-8">{{ ui.item("What it costs to run", c.cost) }}</div>
+  <div class="stack-8">{{ ui.item("Built with", c.stack) }}</div>
+  <div class="stack-8">{{ ui.item("What’s next", c.next_step) }}<a class="more" href="{{ c.code }}">View the code on GitHub</a></div>
+</div></section>
+{% endblock %}
+{% block closing_title %}{{ page.meta.closing.title }}{% endblock %}
+{% block closing_text %}{{ page.meta.closing.text }}{% endblock %}

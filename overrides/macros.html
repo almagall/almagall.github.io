@@ -1,0 +1,30 @@
+{#- Pieces used on more than one page. -#}
+{% macro top(title, text) %}
+<section class="wrap page-top">
+  <h1 class="h1 enter">{{ title }}</h1>
+  <p class="lead enter enter-2">{{ text }}</p>
+</section>
+{% endmacro %}
+
+{% macro item(title, text) %}<h3 class="h4">{{ title }}</h3><p class="muted">{{ text }}</p>{% endmacro %}
+
+{% macro tile(title, text, href, img, alt, n=0) %}
+<article class="tile panel-blue rise" style="--i: {{ n }}">
+  <div class="tile-copy">
+    <h3 class="h3">{{ title }}</h3>
+    <p>{{ text }}</p>
+    <a class="more" href="{{ href | url }}">Read the case study</a>
+  </div>
+  <div class="tile-shot"><img class="slide-up" src="{{ img | url }}" alt="{{ alt }}" width="2400" height="1348" loading="lazy"></div>
+</article>
+{% endmacro %}
+
+{#- The two case study tiles, shown on Home and Work. -#}
+{% macro case_tiles() %}
+<div class="edge"><div class="tiles">
+{{ tile("$23.4M scheduled to close. $3.9M expected.", "A sales forecast for an equipment company that scores every open deal, checks its own accuracy each week, and shows which deals need attention.", "portfolio/projects/sales-pipeline-forecast/", "assets/case-studies/halden/deal-risk.webp", "Deal Risk page of the Halden sales report") }}
+{{ tile("Profitable on paper, with $722K in cash stuck.", "QuickBooks and six spreadsheets joined into one report, showing a contractor where cash is held up, who pays late and which jobs lose money.", "portfolio/projects/cash-flow-job-profitability/", "assets/case-studies/calder/watchlist.webp", "Watchlist page of the Calder Interiors cash flow report", 1) }}
+</div></div>
+{% endmacro %}
+
+{% macro headshot(cls, alt) %}<img class="{{ cls }}" src="{{ 'assets/alfonso-headshot.jpg' | url }}" alt="{{ alt }}" width="720" height="900">{% endmacro %}

@@ -1,0 +1,14 @@
+{#- Sends an old address to its new page. Set "redirect" at the top of the Markdown file. -#}
+{%- set target = page.meta.redirect | url -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>This page has moved | {{ config.site_name }}</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="{{ config.site_url }}{{ page.meta.redirect }}">
+<meta http-equiv="refresh" content="0; url={{ target }}">
+</head>
+<body><p>This page has moved. <a href="{{ target }}">Go to the new page</a></p></body>
+</html>

@@ -1,6 +1,6 @@
-# Alfonso Magallon: consulting website
+# AM Data Solutions website
 
-Live at **https://www.amdatasolutions.com/**. Built with MkDocs Material, starting from the datalumina/mkdocs-website-template.
+Live at **https://www.amdatasolutions.com/**. Built with MkDocs, using page layouts written for this site. The site is dark only.
 
 ## How it publishes
 Every push to `main` builds the site and publishes it through GitHub Actions (`.github/workflows/deploy.yml`). Check progress under the repository's **Actions** tab; a green tick means it is live, usually within two minutes.
@@ -8,20 +8,26 @@ Every push to `main` builds the site and publishes it through GitHub Actions (`.
 ## Where things live
 | What | File |
 |---|---|
-| Homepage text and layout | `overrides/home.html` |
-| Case studies page | `docs/portfolio/index.md` |
-| A case study | `docs/portfolio/projects/*.md` |
-| Colors, fonts, spacing | `docs/stylesheets/extra.css` |
-| Menu, links, settings | `mkdocs.yml` |
-| Headshot | `docs/assets/alfonso-headshot.jpg` |
+| Homepage | `overrides/home.html` |
+| Work page, including client reviews | `overrides/work.html` |
+| Services page, including common questions | `overrides/services.html` |
+| About page | `overrides/about.html` |
+| Case study copy | `docs/portfolio/projects/*.md` (all of it is in the settings block at the top) |
+| Case study layout | `overrides/case-study.html` |
+| Case study tiles shown on Home and Work | `overrides/macros.html` |
+| Header, footer, closing call to action | `overrides/layout.html` |
+| Homepage forecast chart | `overrides/forecast-chart.html` and `docs/javascripts/site.js` |
+| Colors, fonts, spacing, scroll animations | `docs/stylesheets/site.css` |
+| Booking link, footer links | `mkdocs.yml` |
+| Page titles and search descriptions | the top of each file in `docs/` |
+| Link-preview images (1200 x 630) | `docs/assets/social/` |
 
 ## Add a case study
-Copy `docs/portfolio/projects/schedule-forecasting-model.md`, edit it, then add it to the `nav:` list in `mkdocs.yml` and a card for it in `docs/portfolio/index.md`.
+Copy a file in `docs/portfolio/projects/`, edit it, then add it to the `nav:` list in `mkdocs.yml` and a tile for it in `overrides/macros.html`.
 
 ## Preview on your computer
     pip install -r requirements.txt
     mkdocs serve
-Then open http://localhost:8000. (Mac users may also need `brew install cairo freetype libffi libjpeg libpng zlib pngquant` for the social preview images; Docker users can run `./start_server.sh`.)
+Then open http://localhost:8000. Docker users can run `./start_server.sh`.
 
-## Custom domain later
-Add a file `docs/CNAME` containing the domain (for example `alfonsomagallon.com`), set `site_url` in `mkdocs.yml`, and follow GitHub's custom domain guide.
+The font is Instrument Sans, served from this site under the SIL Open Font License (`docs/assets/fonts/OFL.txt`).

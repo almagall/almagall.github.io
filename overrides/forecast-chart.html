@@ -1,0 +1,31 @@
+{#- Interactive forecast chart. Drawn here at week 8; docs/javascripts/site.js moves it with the scroll and the slider. -#}
+<section class="edge" aria-label="Forecast comparison">
+<div class="panel panel-blue forecast"><div class="wrap stack-32">
+  <div class="split split-end">
+    <h2 class="h3 h3-large">The CRM said the quarter was safe. The model disagreed.</h2>
+    <div class="readouts">
+      <div><span>CRM forecast</span><strong data-crm>$10.8M</strong><span data-crm-gap>21% above quota</span></div>
+      <div class="model"><span>My model</span><strong data-model>$8.55M</strong><span data-model-gap>4% below quota</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="chart" role="img" aria-label="Line chart of the quarterly forecast by week. The CRM forecast climbs from $9.0M to $10.8M by week 8 while the model falls from $9.43M to $8.55M, below the $8.91M quota.">
+      <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <polygon class="band" points="0.00,5.83 8.33,10.33 16.67,18.17 25.00,16.17 33.33,13.83 41.67,18.50 50.00,27.00 58.33,39.67 58.33,87.67 50.00,81.50 41.67,83.83 33.33,83.17 25.00,88.00 16.67,90.67 8.33,92.00 0.00,87.67"/>
+        <line class="quota" x1="0" x2="100" y1="59.83" y2="59.83"/>
+        <polyline class="crm" points="0.00,57.83 8.33,53.50 16.67,44.50 25.00,40.00 33.33,36.17 41.67,31.50 50.00,23.33 58.33,28.33"/>
+        <polyline class="mod" points="0.00,51.17 8.33,55.50 16.67,57.83 25.00,55.33 33.33,51.67 41.67,53.50 50.00,56.17 58.33,65.83"/>
+      </svg>
+      <span class="quota-label">Quota $8.91M</span>
+      <i class="dot dot-crm" style="left: 58.33%; top: 28.33%"></i><i class="dot dot-mod" style="left: 58.33%; top: 65.83%"></i>
+      <span class="label label-crm" style="left: 58.33%; top: 28.33%">CRM forecast</span>
+      <span class="label label-mod" style="left: 58.33%; top: 65.83%">My model</span>
+    </div>
+    <div class="slider"><input id="week" type="range" min="1" max="8" step="1" value="8" aria-label="Week of the quarter" autocomplete="off"><label for="week">Week <span data-week>8</span> of 13</label></div>
+  </div>
+  <div class="split forecast-foot">
+    <p class="text-19">Checked against every finished quarter, the CRM method missed the final number by 21.6% on average. The model missed by 10.2%.</p>
+    <p>From my sales forecast case study. The company is fictional and its CRM data is simulated; the pipeline, model and report are real. <a href="{{ 'portfolio/projects/sales-pipeline-forecast/' | url }}">See how it was built</a></p>
+  </div>
+</div></div>
+</section>
