@@ -1,8 +1,6 @@
 ---
-title: Power BI and data consulting
-description: Power BI and data consulting for small teams. Clear answers from your data, built by a senior BI analyst with an M.S. in Data Science.
+title: AM Data Solutions
+description: Data consultant in San Diego. I build the data pipelines, Power BI reports, forecasts and AI tools that help teams make decisions.
 template: home.html
-hide:
-  - navigation
-  - toc
+image: home.png
 ---

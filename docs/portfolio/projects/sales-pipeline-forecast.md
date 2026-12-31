@@ -1,133 +1,86 @@
 ---
-title: Sales pipeline and forecast
-hide:
-  - navigation
-description: An end-to-end sales forecasting system for a B2B equipment company, from CRM data to a machine learning forecast and a Power BI report that shows where the quarter will land and which deals need attention.
+title: Sales forecast case study
+description: How weekly CRM data became a machine learning forecast and a Power BI report that shows where the quarter will land and which deals need attention.
+template: case-study.html
+image: sales-forecast.png
+section: Work
+headline: A sales forecast that proves it can be trusted.
+lead: Weekly CRM data feeds a machine learning model that scores every open deal, checks itself, and shows where the quarter will land.
+hero:
+  image: assets/case-studies/halden/forecast.webp
+  alt: Forecast page of the Halden Power BI report
+  caption: 'The Forecast page: the model’s call for the quarter, its range, the chance of hitting quota, and how each method has moved week by week.'
+facts:
+- label: Company
+  text: Halden Equipment Co., a B2B seller of warehouse equipment with 10 reps on two teams
+- label: Problem
+  text: The quarterly forecast was a guess, and stalled deals stayed on it for months
+- label: Delivered
+  text: A weekly data pipeline, a win model that retrains itself, and a five-page Power BI report
+- label: My role
+  text: Sole builder, from the data through the model and the report
+disclosure: 'Halden is a fictional company and its CRM data is simulated, with realistic patterns built in on purpose. The system itself runs live: every Monday a new week of data is loaded, scored and checked.'
+challenge:
+  title: Will we hit the quarter, and which deals need attention?
+  text: The head of sales has to answer both every Monday. The answers on hand didn’t agree, and none could be checked.
+  points:
+  - The CRM used fixed stage probabilities nobody had revisited in years.
+  - Rep commits swung with each rep’s habits.
+  - Stalled deals stayed in by having their close dates pushed.
+  - Nobody knew how accurate past forecasts had been.
+pipeline:
+- CRM data, weekly
+- Postgres
+- dbt weekly snapshots
+- Win model
+- Drift checks, retraining
+- Power BI report
+approach:
+- title: Snapshot the pipeline every week
+  text: dbt rebuilds every open deal as it stood that week, so the model only learns from what was known at the time.
+- title: Score every deal
+  text: Each one gets a chance of being won this quarter, won later or lost. A simulation plays the quarter out 10,000 times to give a realistic range.
+- title: Grade every method
+  text: The model, the CRM’s stage probabilities and the reps’ commits are all measured against what past quarters actually closed.
+- title: Keep the model honest
+  text: It retrains every four weeks, or sooner if data and accuracy both drift. A new model goes live only if it beats the current one.
+findings:
+- title: The CRM was 21% above quota. The model was 4% short.
+  text: At week 8 the CRM forecast sat around $10.8M against an $8.91M quota. The model said $8.55M, with a 38% chance of hitting it. Across finished quarters at the same point, the CRM method missed by 21.6% on average and the model by 10.2%.
+- title: $23.4M scheduled to close. $3.9M expected.
+  text: 'Most of the gap is early-stage deals with optimistic close dates. The rest is a review list: 127 late-stage deals worth $7.5M that the model gives under a 36% chance, each with its trend and the main reason.'
+  image: assets/case-studies/halden/deal-risk.webp
+  alt: Deal Risk page listing late-stage deals with low win chances
+- title: More pipeline, but worse pipeline.
+  text: New pipeline was up 54% on the usual pace while the win rate fell 5 points. Paid social brought 36% of new deals with an 11% win rate, against 26% to 39% for every other source.
+  image: assets/case-studies/halden/conversion.webp
+  alt: Conversion page showing pipeline growth and win rates by source
+- title: The model checks itself every week.
+  text: Deals it scored between 10% and 20% won 15% of the time. The same page shows each rep’s commit bias, including one who committed 90% more than they closed.
+  image: assets/case-studies/halden/accuracy.webp
+  alt: Accuracy page comparing forecast error by method
+- title: Every deal explains itself.
+  text: The largest deal on the review list had sat in Negotiation for 278 days, with its close date pushed 29 times. The model had marked it down long before.
+  image: assets/case-studies/halden/deal-detail.webp
+  alt: Deal detail page with win chance by week and the main factors
+before_after:
+- area: Quarter forecast
+  before: Stage probabilities and rep commits that disagreed
+  after: One forecast with a range, a chance of hitting quota and a track record
+- area: Trust in the number
+  before: Unknown; nobody checked past forecasts
+  after: Every method graded against past quarters at the same week
+- area: Deal reviews
+  before: The biggest deals, or whoever was loudest
+  after: A ranked list of at-risk deals, with the main reason for each
+- area: Stalled deals
+  before: Kept alive by pushing the close date
+  after: Flagged by rule and by the model, with full history
+cost: Everything runs on free tiers. The only paid piece is Power BI Pro, about $14 per user per month, for people who view the report online.
+stack: Python, dbt, PostgreSQL, scikit-learn, LightGBM, SHAP, MLflow, Evidently, Prefect and Power BI.
+next_step: A live HubSpot connection in place of the simulated data, and deal scores written back into the CRM.
+code: https://github.com/almagall/halden-sales-forecast
+closing:
+  title: Not sure your forecast is telling you the truth?
+  text: Book a free 30-minute call. Tell me how you forecast today and what you’d want to know earlier.
 ---
-
-# Sales pipeline and forecast
-
-!!! abstract "At a glance"
-    **Company**: Halden Equipment Co., a B2B seller of warehouse and material-handling equipment with 10 reps on two sales teams  
-    **Problem**: The quarterly forecast was a guess, and stalled deals stayed on it for months  
-    **Deliverable**: A weekly pipeline from CRM data into Postgres, a win model that is monitored and retrained automatically, and a five-page Power BI report  
-    **Role**: Sole builder, from the data through the model and the report  
-    **Code**: [GitHub repository](https://github.com/almagall/halden-sales-forecast)
-
-!!! note "About this case study"
-    I built this case study to show how I work from start to finish. Halden Equipment is a fictional company. The CRM data is simulated, with realistic patterns built in on purpose: reps who over-commit, deals that stall, a shift in lead quality. The system runs live: every Monday a new week of data is simulated, loaded, scored and checked, the same way it would run for a client.
-
-[![Forecast page of the Halden Power BI report](../../assets/case-studies/halden/forecast.webp)](../../assets/case-studies/halden/forecast.webp)
-<p class="caption">The Forecast page, where the report opens: the model's call for the quarter, its range, the chance of hitting quota, and how each forecasting method has moved week by week.</p>
-
-## Challenge
-
-Halden sells forklift fleets, conveyor lines and racking to warehouses and distributors, bought or leased. Every Monday the head of sales has to answer two questions for the forecast call: will we hit the quarter, and which deals need attention?
-
-The answers on hand didn't agree, and none could be checked:
-
-- The CRM forecast multiplied each deal by a fixed stage probability that nobody had revisited in years.
-- Rep commits swung with each rep's habits. Some reps always committed high, others always low.
-- Stalled deals stayed in the forecast by having their close dates pushed, sometimes dozens of times.
-- Nobody knew how accurate any of these forecasts had been in past quarters.
-
-## Approach
-
-- **Snapshot the pipeline every week.** CRM data (deals, stage history, activities, rep commits, quotas) loads into Postgres every week, and dbt rebuilds a snapshot of every open deal as it stood that week. That snapshot history is what makes an honest model possible: it only ever learns from what was known at the time.
-- **Score every deal, not just the quarter.** A machine learning model gives each open deal three chances: won this quarter, won later, or lost. A simulation then plays the quarter out 10,000 times from those scores to produce a realistic range, not a single number. Each score comes with its top three reasons in plain words, such as "278 days in Negotiation".
-- **Prove the forecast before asking anyone to trust it.** Every forecasting method, including the model, the CRM's stage probabilities and the reps' commits, is graded against what each past quarter actually closed, at the same week of the quarter.
-- **Keep the model honest over time.** Every Monday the system checks whether the incoming data has drifted and whether accuracy is slipping. It retrains automatically every four weeks, or sooner when both checks fire, and a new model only goes live if it beats the current one.
-- **Build the report around the Monday meeting.** Each page answers one question a sales leader asks every week. Every number can be moved back to any past week and shows exactly what was known then.
-
-## Architecture
-
-<div class="flow" markdown>
-<span>CRM data, weekly</span>
-<span>Postgres (Neon)</span>
-<span>dbt weekly snapshots</span>
-<span>Win model</span>
-<span>Drift checks, retraining</span>
-<span>Power BI report</span>
-</div>
-
-Prefect runs the whole chain every Monday morning on free cloud machines: load the new week, build and test the models, score every open deal, check for drift, and retrain when due.
-
-## What the report surfaced
-
-### The CRM said the quarter was safe. The model disagreed.
-
-At week 8 of the quarter, the CRM's stage-weighted forecast sat around **$10.8M, about 21% above the $8.91M quota**. The model said **$8.55M, 4% short, with a 38% chance of hitting quota**. Its call had been sliding for two weeks, while the CRM's had climbed for most of the quarter.
-
-The model has the better record. Across every finished quarter, measured at the same point in the quarter, the CRM method missed the final number by **21.6% on average. The model missed by 10.2%**, the best of the four methods tracked. The reps' commit came close at 10.8%, but the model gets there without waiting on reps and adds a range and the reasons behind each deal.
-
-### $23M scheduled to close, $3.9M expected
-
-[![Deal risk page](../../assets/case-studies/halden/deal-risk.webp)](../../assets/case-studies/halden/deal-risk.webp)
-
-Reps had **$23.4M of deals scheduled to close this quarter. The model expected $3.9M of it**. Most of the gap is early-stage deals with optimistic close dates. The rest is a review list: **127 late-stage deals worth $7.5M that the model gives under a 36% chance**, each with its six-week trend and the main reason it is low. Almost half the scheduled pipeline also had at least one CRM problem, most often deals stuck in their stage.
-
-### More pipeline, worse pipeline
-
-[![Conversion page](../../assets/case-studies/halden/conversion.webp)](../../assets/case-studies/halden/conversion.webp)
-
-New pipeline was up **54% on the usual pace**, which looks like good news on its own. The rest of the page shows the cost: the win rate fell 5 points and losses nearly doubled. Paid social brought **36% of new deals with an 11% win rate**, against 26% to 39% for every other source. At the other end of the funnel, Negotiation was converting 10 points below normal, and "chose a competitor" was the fastest-rising loss reason.
-
-### The model checks itself every week
-
-[![Accuracy page](../../assets/case-studies/halden/accuracy.webp)](../../assets/case-studies/halden/accuracy.webp)
-
-The Accuracy page answers "can we trust it?" with evidence:
-
-- Each method's error by week of the quarter.
-- Whether the model's percentages mean what they say: deals it scored between 10% and 20% won 15% of the time, exactly as scored, and it is slightly cautious on its most likely deals.
-- The two health checks that trigger a retrain.
-- Each rep's commit bias. One rep has committed **90% more than he closed**; two others consistently under-commit.
-
-### Every deal explains itself
-
-[![Deal detail drill-through page](../../assets/case-studies/halden/deal-detail.webp)](../../assets/case-studies/halden/deal-detail.webp)
-
-Any deal drills through to its own page: its win chance week by week, the model's three biggest factors, CRM red flags and its latest activity. This one, the largest deal on the review list, has sat in Negotiation for **278 days with its close date pushed 29 times**, and the last real activity was three months earlier. The model had marked it down long before. A manager can now ask the right question in a 1:1: is this deal still real?
-
-## Before and after
-
-| | Before | After |
-| --- | --- | --- |
-| **Quarter forecast** | CRM stage probabilities and rep commits that disagreed | One forecast with a range, a chance of hitting quota and a track record |
-| **Trust in the number** | Unknown; nobody checked past forecasts | Every method graded against past quarters at the same week |
-| **Deal reviews** | The biggest deals, or whoever was loudest | A ranked list of at-risk deals, each with its trend and the main reason |
-| **Stalled deals** | Kept alive by pushing the close date | Flagged by rule and by the model, with full history one click away |
-| **Rep commits** | Taken at face value | Each rep's commit bias measured against what they actually closed |
-
-## Cost to run
-
-The whole stack runs on free tiers: Neon for Postgres, Prefect Cloud for the weekly schedule, Backblaze B2 for stored model files, and the free Power BI Desktop. The only paid piece is Power BI Pro, about $14 per user per month, and only for people who view the report in the Power BI Service. There is no data warehouse or machine learning platform to pay for.
-
-## What's next
-
-- A live HubSpot connection in place of the simulated data (the loading code already follows HubSpot's structure)
-- Writing each week's deal scores back into the CRM automatically, so reps see them where they work
-- Publishing to the Power BI Service with a refresh scheduled right after each weekly run
-
-## Code
-
-The simulator, data pipeline, dbt models, machine learning code and the Power BI project are on GitHub: [almagall/halden-sales-forecast](https://github.com/almagall/halden-sales-forecast).
-
-## Tech stack
-
-- Python, dbt and PostgreSQL (Neon)
-- scikit-learn and LightGBM (win model), SHAP (reasons for each score)
-- MLflow (model tracking), Evidently (drift monitoring), Prefect (weekly orchestration)
-- Power BI (DAX, point-in-time model, drill-through), built as a PBIP project
-
-<div class="grid cards" style="margin-top: 3rem" markdown>
-
--   :material-calendar-check:{ .lg .middle } Not sure your sales forecast is telling you the truth?
-
-    ---
-
-    Book a free 30-minute intro call. Tell me how you forecast today and what you'd want to know earlier, and I will tell you honestly whether I can help and what it would take.
-
-    [Book a free intro call :material-arrow-top-right:](https://cal.com/alfonso-magallon/intro-call){ .md-button .md-button--primary }
-
-</div>

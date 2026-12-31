@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+{% block content %}
+{{ ui.top("Start with the problem. Build what solves it.", "Some problems need a report. Others need a pipeline, a forecast or an AI tool. I build whichever one fits.") }}
+<section><div class="wrap">
+  {% for name, text in [
+    ("Data pipelines", "Your systems and spreadsheets brought into one database on a schedule, with checks so a figure means the same thing everywhere it appears."),
+    ("Power BI reports", "Reports that open with what changed and why, built around the decisions your team makes each week."),
+    ("Forecasts and machine learning", "Where there is enough history, models that give an honest range for what comes next, graded against what actually happened."),
+    ("AI tools", "Assistants that answer questions from your own data, and tools that pull the figures you need out of documents."),
+  ] %}
+  <div class="service split">
+    <h2 class="h3 light-up">{{ name }}</h2>
+    <p class="muted rise">{{ text }}</p>
+  </div>
+  {% endfor %}
+</div></section>
+
+<section class="edge ways">
+  <div class="panel panel-grey"><div class="wrap stack-40">
+    <h2 class="h2 rise">Three ways to work together.</h2>
+    <div class="cols cols-3 rise">
+      <div class="stack-8">{{ ui.item("A new build", "Scoped around the decisions it has to support, quoted at a fixed price, and handed over with documentation.") }}</div>
+      <div class="stack-8">{{ ui.item("A rescue", "For a report that is slow, wrong or not trusted. I find what is broken, fix it, and explain what changed.") }}</div>
+      <div class="stack-8">{{ ui.item("Ongoing support", "A set block of hours each month for new pages, changes and questions.") }}</div>
+    </div>
+  </div></div>
+</section>
+
+<section class="section"><div class="wrap stack-40">
+  <h2 class="h2 rise narrow">Every project answers four questions, in this order.</h2>
+  <ol class="cols cols-4">
+    {% for title, text in [
+      ("What do we actually need to know?", "We agree what the work is for, who uses it, and what they will do differently because of it."),
+      ("Can I rely on this number?", "Sources are joined into one data model and reconciled before anyone sees a page."),
+      ("What changed, and what should I do about it?", "Answers go in front of people in the language your team already uses."),
+      ("Where are we heading if nothing changes?", "Where the history supports it, a forecast with a range, built into the same report."),
+    ] %}<li class="stack-8 rise" style="--i: {{ loop.index0 }}"><span class="number" aria-hidden="true">{{ loop.index }}</span>{{ ui.item(title, text) }}</li>
+    {% endfor %}
+  </ol>
+</div></section>
+
+<section class="section section-end" id="faq"><div class="wrap split split-wide">
+  <h2 class="h2 rise">Common questions.</h2>
+  <div class="faq">
+    {% for question, answer in [
+      ("What kinds of projects do you take on?", "Data pipelines, Power BI reports, forecasting and machine learning, and AI tools built on your own data. That includes fixing or speeding up something you already have."),
+      ("My data is in spreadsheets. Is that a problem?", "No. Several of my projects started from Excel files. Part of the work is turning those into a data model that refreshes reliably."),
+      ("How do you price work?", "Where the scope is clear I quote a fixed price for a defined deliverable. For open-ended or ongoing work I use a monthly block of hours. Either way you see the number before anything starts."),
+      ("How do you handle confidential data?", "I am happy to sign an NDA before seeing anything, and I work inside your environment where possible. I do not publish client dashboards or data."),
+      ("What happens after you hand over?", "You get documentation covering the data model, the calculations, and how to refresh and extend the work. If you want me to stay involved, we can set up ongoing support."),
+    ] %}
+    <details><summary>{{ question }}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M9 2v14M2 9h14"/></svg></summary><p>{{ answer }}</p></details>
+    {% endfor %}
+  </div>
+</div></section>
+{% endblock %}

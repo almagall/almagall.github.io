@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block content %}
+{{ ui.top("Built from source data to finished report.", "Two complete systems you can look through, and reviews from clients I’ve worked with.") }}
+<section>
+  {{ ui.case_tiles() }}
+  <p class="wrap note">Both companies are fictional and use simulated data, so every screen can be shown in full.</p>
+</section>
+
+<section class="section section-end" id="reviews"><div class="wrap">
+  <div class="split split-end reviews-head">
+    <h2 class="h2 rise">What clients say.</h2>
+    <p class="muted">Client dashboards stay private, so these describe the work instead of showing it.</p>
+  </div>
+  {% for name, meta, text, quote in [
+    ("Well characterization dashboard", "35 hours, repeat client", "Complex Excel workbooks for an oil and gas consultancy, turned into a data model and an interactive report for comparing wells.", "Alfonso exceeded my expectations with both the quality and speed of his work. He developed a well-structured Power BI data model, handled complex Excel data integration, and adapted quickly as the project evolved. He was proactive, easy to communicate with, and consistently delivered on time. I highly recommend him and look forward to working with him again on future projects."),
+    ("Real estate portfolio dashboard", "Delivered within 2 days", "Occupancy, revenue, expenses and ROI across a property portfolio, with drill-through to each property.", "Alfonso delivered an excellent Power BI dashboard that clearly visualized property occupancy, revenue, expenses, and ROI across my real estate portfolio. He was professional, communicative, and provided a well-documented, easy-to-use dashboard that exceeded expectations."),
+    ("Urgent Power BI support", "", "Last-minute help on a client’s Power BI project.", "I can’t recommend Alfonso enough! He came through with a last-minute project that required a very late evening. His work was excellent, and [he] would be an asset to any person or team."),
+  ] %}
+  <article class="review split">
+    <div class="stack-8 rise">
+      <h3 class="h4">{{ name }}</h3>
+      <p class="muted">{{ text }}</p>
+      {% if meta %}<p class="strong">{{ meta }}</p>{% endif %}
+    </div>
+    <figure class="rise" style="--i: 1">
+      <blockquote>“{{ quote }}”</blockquote>
+      <figcaption>Verified Upwork client, 5 out of 5</figcaption>
+    </figure>
+  </article>
+  {% endfor %}
+</div></section>
+{% endblock %}
